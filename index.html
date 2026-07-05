@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hand Camera Animation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="camera-stage" aria-label="Animated camera view">
+        <video id="cameraFeed" autoplay playsinline muted></video>
+        <canvas id="motionCanvas" aria-hidden="true"></canvas>
+
+        <div class="fallback-hand" id="fallbackHand" aria-hidden="true">
+          <svg viewBox="0 0 220 280" role="img">
+            <path
+              d="M96 254c-36-18-58-47-58-86v-45c0-8 7-15 15-15s15 7 15 15v36h7V54c0-9 7-16 16-16s16 7 16 16v92h7V32c0-9 7-16 16-16s16 7 16 16v114h7V49c0-9 7-16 16-16s16 7 16 16v113h7V82c0-9 7-16 16-16s16 7 16 16v91c0 41-25 75-64 89-20 7-40 5-59-8Z"
+            />
+          </svg>
+        </div>
+
+        <div class="hud-grid" aria-hidden="true"></div>
+        <div class="scan-line" aria-hidden="true"></div>
+        <div class="focus-ring" aria-hidden="true"></div>
+        <div class="corner top-left" aria-hidden="true"></div>
+        <div class="corner top-right" aria-hidden="true"></div>
+        <div class="corner bottom-left" aria-hidden="true"></div>
+        <div class="corner bottom-right" aria-hidden="true"></div>
+
+        <div class="status-panel">
+          <span class="record-dot" aria-hidden="true"></span>
+          <span id="statusText">Camera ready</span>
+        </div>
+      </section>
+
+      <aside class="controls" aria-label="Camera controls">
+        <div>
+          <p class="eyebrow">Live hand view</p>
+          <h1>Camera animations for your hand</h1>
+          <p class="summary">
+            Turn on your camera, hold your hand in the frame, and the interface
+            adds animated focus, scanning, and motion trails over the live feed.
+          </p>
+        </div>
+
+        <div class="button-row">
+          <button id="startButton" type="button">
+            <span class="button-icon play-icon" aria-hidden="true"></span>
+            Start camera
+          </button>
+          <button id="stopButton" type="button" class="secondary" disabled>
+            <span class="button-icon stop-icon" aria-hidden="true"></span>
+            Stop
+          </button>
+        </div>
+
+        <label class="toggle-row">
+          <input id="mirrorToggle" type="checkbox" checked />
+          <span>Mirror camera</span>
+        </label>
+
+        <label class="range-row">
+          <span>Animation speed</span>
+          <input id="speedControl" type="range" min="0.5" max="2" value="1" step="0.1" />
+        </label>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
